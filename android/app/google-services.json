@@ -1,0 +1,82 @@
+{
+  "project_info": {
+    "project_number": "776668115109",
+    "firebase_url": "https://fir-account2-45224-default-rtdb.firebaseio.com",
+    "project_id": "fir-account2-45224",
+    "storage_bucket": "fir-account2-45224.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:776668115109:android:a24a66ee4144b1c2a65d4c",
+        "android_client_info": {
+          "package_name": "com.example.firebase_account2"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "776668115109-b0n9eovo6r10urrfvv30kqsl9rliftfs.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.firebase_account2",
+            "certificate_hash": "25998050ecf257544e7b529acf34c763996943fd"
+          }
+        },
+        {
+          "client_id": "776668115109-jb4vkedj20dp428v84i68jdqllbdlcj4.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.firebase_account2",
+            "certificate_hash": "683f691fd8fcd60eac01de688c478095ea0d2d87"
+          }
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBM-hbcA9rhThZ6KILzHo3Hqr1sny0Jhdg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "776668115109-1leb2n8oer6seb4d1ll79m81d1q000bp.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.firebaseAccount2"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:776668115109:android:89743c3b1d59e2eda65d4c",
+        "android_client_info": {
+          "package_name": "com.example.firebase_analytics_setup"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBM-hbcA9rhThZ6KILzHo3Hqr1sny0Jhdg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "776668115109-1leb2n8oer6seb4d1ll79m81d1q000bp.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.firebaseAccount2"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
