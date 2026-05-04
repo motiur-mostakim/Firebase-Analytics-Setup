@@ -11,7 +11,6 @@ class HomeScreen extends StatelessWidget {
 
   Future<void> _logout(BuildContext context) async {
     await FirebaseAuth.instance.signOut();
-    // Log logout event
     await FirebaseAnalytics.instance.logEvent(name: 'logout');
 
     if (context.mounted) {
@@ -67,11 +66,18 @@ class HomeScreen extends StatelessWidget {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(Icons.edit_note_rounded, size: 80, color: Colors.grey[300]),
+                        Icon(
+                          Icons.edit_note_rounded,
+                          size: 80,
+                          color: Colors.grey[300],
+                        ),
                         const SizedBox(height: 16),
                         Text(
                           'Your notes will appear here',
-                          style: TextStyle(fontSize: 16, color: Colors.grey[500]),
+                          style: TextStyle(
+                            fontSize: 16,
+                            color: Colors.grey[500],
+                          ),
                         ),
                       ],
                     ),
@@ -172,7 +178,10 @@ class HomeScreen extends StatelessWidget {
         backgroundColor: Colors.deepPurple,
         elevation: 4,
         icon: const Icon(Icons.add, color: Colors.white),
-        label: const Text('Add Note', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+        label: const Text(
+          'Add Note',
+          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+        ),
       ),
     );
   }

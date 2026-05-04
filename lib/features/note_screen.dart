@@ -29,7 +29,6 @@ class _NoteScreenState extends State<NoteScreen> {
     super.initState();
     _titleController = TextEditingController(text: widget.initialTitle);
     _contentController = TextEditingController(text: widget.initialContent);
-    // Log screen view for notes
     FirebaseAnalytics.instance.logScreenView(
       screenName: widget.noteId == null ? 'Create Note' : 'Edit Note',
     );
@@ -74,7 +73,6 @@ class _NoteScreenState extends State<NoteScreen> {
             .doc(widget.noteId)
             .delete();
 
-        // Log delete event
         await FirebaseAnalytics.instance.logEvent(
           name: 'delete_note',
           parameters: {'note_id': widget.noteId ?? 0},
@@ -83,9 +81,9 @@ class _NoteScreenState extends State<NoteScreen> {
         if (mounted) Navigator.pop(context);
       } catch (e) {
         if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Error deleting note: $e')),
-          );
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text('Error deleting note: $e')));
         }
       } finally {
         if (mounted) setState(() => _isLoading = false);
@@ -116,24 +114,20 @@ class _NoteScreenState extends State<NoteScreen> {
           .collection('notes');
 
       if (widget.noteId == null) {
-        // Create new note
         await notesCollection.add({
           'title': title,
           'content': content,
           'createdAt': FieldValue.serverTimestamp(),
         });
-        
-        // Log create event
+
         await FirebaseAnalytics.instance.logEvent(name: 'note_create');
       } else {
-        // Update existing note
         await notesCollection.doc(widget.noteId).update({
           'title': title,
           'content': content,
           'updatedAt': FieldValue.serverTimestamp(),
         });
 
-        // Log update event
         await FirebaseAnalytics.instance.logEvent(
           name: 'update_note',
           parameters: {'note_id': widget.noteId ?? 0},
@@ -143,9 +137,9 @@ class _NoteScreenState extends State<NoteScreen> {
       if (mounted) Navigator.pop(context);
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Error saving note: $e')),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('Error saving note: $e')));
       }
     } finally {
       if (mounted) setState(() => _isLoading = false);
@@ -188,7 +182,10 @@ class _NoteScreenState extends State<NoteScreen> {
       body: Column(
         children: [
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+            padding: const EdgeInsets.symmetric(
+              horizontal: 16.0,
+              vertical: 8.0,
+            ),
             child: TextField(
               controller: _titleController,
               style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),

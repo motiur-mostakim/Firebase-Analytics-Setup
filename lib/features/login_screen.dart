@@ -110,7 +110,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 await FirebaseAuth.instance.signInWithCredential(credential);
                 await FirebaseAnalytics.instance.logLogin(loginMethod: 'phone');
                 if (mounted) {
-                  Navigator.pop(context); // Close dialog
+                  Navigator.pop(context);
                   Navigator.pushReplacementNamed(context, '/home');
                 }
               } catch (e) {
@@ -147,7 +147,6 @@ class _LoginScreenState extends State<LoginScreen> {
             const SizedBox(height: 20),
             ElevatedButton(
               onPressed: () async {
-                // Here you would normally call FirebaseAuth.instance.signInWithEmailAndPassword
                 await FirebaseAnalytics.instance.logLogin(loginMethod: 'email');
                 if (mounted) {
                   Navigator.pushReplacementNamed(context, '/home');

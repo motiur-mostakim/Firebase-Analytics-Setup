@@ -13,9 +13,7 @@ class RegisterScreen extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const TextField(
-              decoration: InputDecoration(labelText: 'Email'),
-            ),
+            const TextField(decoration: InputDecoration(labelText: 'Email')),
             const TextField(
               decoration: InputDecoration(labelText: 'Password'),
               obscureText: true,
@@ -27,8 +25,9 @@ class RegisterScreen extends StatelessWidget {
             const SizedBox(height: 20),
             ElevatedButton(
               onPressed: () async {
-                // Log sign up event
-                await FirebaseAnalytics.instance.logSignUp(signUpMethod: 'email');
+                await FirebaseAnalytics.instance.logSignUp(
+                  signUpMethod: 'email',
+                );
                 if (context.mounted) {
                   Navigator.pushReplacementNamed(context, '/home');
                 }
